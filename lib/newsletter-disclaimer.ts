@@ -7,9 +7,13 @@ export const NEWSLETTER_DISCLAIMER = "<div style=\"max-width:680px;margin:40px a
  *  - darkens two template colors that fail WCAG AA contrast on light backgrounds
  *  - removes the CPA title from firm marketing copy (six50 is not a CPA firm)
  *  - appends the not-investment-advice / not-a-CPA-firm disclaimer
+ *  - strips Google Fonts <link>/@import tags so pages load no third-party resources
+ *    (the site promises no third-party requests; the CSS already has system-font fallbacks)
  */
 export function applyNewsletterCompliance(raw: string): string {
     let html = raw
+        .replace(/<link\b[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/gi, "")
+        .replace(/@import\s+url\(\s*['"]?https?:\/\/fonts\.googleapis\.com[^)]*\)\s*;?/gi, "")
         .replace(/#b8873a/gi, "#7f5a1c")
         .replace(/#8890a0/gi, "#5f6676")
         // ...except the masthead strip, which sits on the dark ink background.
